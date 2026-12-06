@@ -226,7 +226,7 @@ h1,h2,h3,h4{margin:0;line-height:1.15;font-weight:600;color:var(--ink);letter-sp
 }
 .hero__inner{position:relative;z-index:2;padding-top:calc(var(--header-h) + 56px);padding-bottom:128px}
 .hero__grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
-.hero__content{max-width:720px}
+.hero__content{max-width:820px}
 .hero .eyebrow{align-items:flex-start;font-size:.9rem;color:rgba(235,240,248,.86);line-height:1.5}
 .hero .eyebrow::before{margin-top:.55em;background:var(--gold-soft)}
 .hero h1{
