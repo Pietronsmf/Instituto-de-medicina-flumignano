@@ -8,10 +8,12 @@
 <link rel="icon" type="image/png" href="assets/brasao-web.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0a1630">
 </head>
 <body class="subpage">
+<a class="skip-link" href="#principal">Pular para o conteúdo</a>
 
 <!-- HEADER -->
 <header class="site-header" id="header">
@@ -55,7 +57,7 @@
   </div>
 </section>
 
-<main class="subpage-main">
+<main class="subpage-main" id="principal" tabindex="-1">
   <div class="container">
 
     <!-- EQUIPE DE PESQUISADORES -->
@@ -77,9 +79,9 @@
       <span class="eyebrow">Estudos Recentes</span>
       <h2 class="block-title">Linhas e projetos em destaque</h2>
       <div class="lessons">
-        <div class="lesson"><div class="lesson__n"></div><div><h3>Prevalência da Farmarexia <span style="color:var(--gold);font-size:.8rem;font-weight:600">· em andamento</span></h3><p>Estudo sobre a prevalência da farmarexia novo transtorno alimentar caracterizado pelo uso de fármacos para emagrecimento por pessoas sem excesso de peso.</p></div></div>
-        <div class="lesson is-link" role="button" tabindex="0" data-view="https://www.flumignano.com/medicos/Download/PREVALENCIA_DIABETES_RIO_DE_JANEIRO-2022-ACD%20_IH%20Flumignan_final.pdf" data-view-title="Prevalência do Diabetes no Estado do Rio de Janeiro (2022)"><div class="lesson__n"></div><div><h3>Prevalência do Diabetes no Estado do Rio de Janeiro <span style="color:var(--blue);font-size:.8rem;font-weight:600">· concluído</span></h3><p>Análise da prevalência do diabetes a partir de dados secundários, em parceria com a Associação Carioca dos Diabéticos.</p></div><span class="open-tag"><svg><use href="assets/icons.svg#i-doc"/></svg> Abrir PDF</span></div>
-        <div class="lesson is-link" role="button" tabindex="0" data-view="https://www.flumignano.com/medicos/Download/ARTIGO_FARMAREXIA-05-2024.pdf" data-view-title="Artigo de Hipótese: a Farmarexia (2024)"><div class="lesson__n"></div><div><h3>Artigo de Hipótese: a Farmarexia <span style="color:var(--blue);font-size:.8rem;font-weight:600">· concluído</span></h3><p>Comunicação científica que propõe e descreve um novo transtorno alimentar, publicada junto à SoBraTA.</p></div><span class="open-tag"><svg><use href="assets/icons.svg#i-doc"/></svg> Abrir PDF</span></div>
+        <div class="lesson"><div class="lesson__n"></div><div><h3>Prevalência da Farmarexia <span class="status status--ongoing">· em andamento</span></h3><p>Estudo sobre a prevalência da farmarexia novo transtorno alimentar caracterizado pelo uso de fármacos para emagrecimento por pessoas sem excesso de peso.</p></div></div>
+        <div class="lesson is-link" role="button" tabindex="0" data-view="https://www.flumignano.com/medicos/Download/PREVALENCIA_DIABETES_RIO_DE_JANEIRO-2022-ACD%20_IH%20Flumignan_final.pdf" data-view-title="Prevalência do Diabetes no Estado do Rio de Janeiro (2022)"><div class="lesson__n"></div><div><h3>Prevalência do Diabetes no Estado do Rio de Janeiro <span class="status status--done">· concluído</span></h3><p>Análise da prevalência do diabetes a partir de dados secundários, em parceria com a Associação Carioca dos Diabéticos.</p></div><span class="open-tag"><svg><use href="assets/icons.svg#i-doc"/></svg> Abrir PDF</span></div>
+        <div class="lesson is-link" role="button" tabindex="0" data-view="https://www.flumignano.com/medicos/Download/ARTIGO_FARMAREXIA-05-2024.pdf" data-view-title="Artigo de Hipótese: a Farmarexia (2024)"><div class="lesson__n"></div><div><h3>Artigo de Hipótese: a Farmarexia <span class="status status--done">· concluído</span></h3><p>Comunicação científica que propõe e descreve um novo transtorno alimentar, publicada junto à SoBraTA.</p></div><span class="open-tag"><svg><use href="assets/icons.svg#i-doc"/></svg> Abrir PDF</span></div>
       </div>
     </div>
 
@@ -96,9 +98,9 @@
       <span class="eyebrow">Recursos</span>
       <h2 class="block-title">Aprofunde-se</h2>
       <div class="info-grid">
-        <a class="info-card" href="biblioteca.html"><div class="av" style="background:linear-gradient(140deg,#1c4a86,#0f2747)"><svg style="width:24px;height:24px" ><use href="assets/icons.svg#i-book"/></svg></div><h3>Biblioteca Acadêmica</h3><p class="role">Acesso aberto · CC-BY-SA</p><p>Artigos, revisões e monografias produzidos pela equipe.</p></a>
-        <a class="info-card" href="#estudos-curitiba"><div class="av" style="background:linear-gradient(140deg,#1366ad,#103a6a)"><svg style="width:24px;height:24px"><use href="assets/icons.svg#i-flask"/></svg></div><h3>Estudos Clínicos</h3><p class="role">Unidade Curitiba</p><p>Toda a listagem de estudos e publicações, aqui na página.</p></a>
-        <a class="info-card" href="educacao-saude.html"><div class="av" style="background:linear-gradient(140deg,#2a7d5f,#123b2c)"><svg style="width:24px;height:24px"><use href="assets/icons.svg#i-grad"/></svg></div><h3>Educação em Saúde</h3><p class="role">Cursos e orientação</p><p>Conteúdos educativos para pacientes e familiares.</p></a>
+        <a class="info-card" href="biblioteca.html"><div class="av"><svg><use href="assets/icons.svg#i-book"/></svg></div><h3>Biblioteca Acadêmica</h3><p class="role">Acesso aberto · CC-BY-SA</p><p>Artigos, revisões e monografias produzidos pela equipe.</p></a>
+        <a class="info-card" href="#estudos-curitiba"><div class="av"><svg><use href="assets/icons.svg#i-flask"/></svg></div><h3>Estudos Clínicos</h3><p class="role">Unidade Curitiba</p><p>Toda a listagem de estudos e publicações, aqui na página.</p></a>
+        <a class="info-card" href="educacao-saude.html"><div class="av"><svg><use href="assets/icons.svg#i-grad"/></svg></div><h3>Educação em Saúde</h3><p class="role">Cursos e orientação</p><p>Conteúdos educativos para pacientes e familiares.</p></a>
       </div>
     </div>
 

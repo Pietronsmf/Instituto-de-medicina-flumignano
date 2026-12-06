@@ -27,16 +27,77 @@
       : '<div class="doc__avatar">' + d.initials + "</div>";
     return (
       '<article class="doc" role="button" tabindex="0" data-i="' + i + '" aria-label="Ver perfil de ' + d.name + '">' +
-      '<span class="doc__zoom"><svg><use href="#i-eye"/></svg></span>' +
-      avatar +
-      '<span class="doc__loc"><svg><use href="#i-pin"/></svg>' + d.unit + "</span>" +
-      "<h3>" + d.name + "</h3>" +
-      '<p class="spec">' + d.spec + "</p>" +
+        '<div class="doc__media">' +
+          avatar +
+          '<span class="doc__zoom" aria-hidden="true"><span class="doc__zoom-t">Ver perfil</span><svg><use href="#i-arrow"/></svg></span>' +
+        "</div>" +
+        '<div class="doc__info">' +
+          '<span class="doc__loc"><svg><use href="#i-pin"/></svg>' + d.unit + "</span>" +
+          "<h3>" + d.name + "</h3>" +
+          '<p class="spec">' + d.spec + "</p>" +
+        "</div>" +
       "</article>"
     );
   };
 
   grid.innerHTML = ALL.map((d, i) => cardHTML(d, i)).join("");
+
+  /* ---- Filtro por unidade + busca por nome/especialidade ---- */
+  const filterBar = document.getElementById("teamFilter");
+  const search = document.getElementById("teamSearch");
+  const empty = document.getElementById("teamEmpty");
+  const reset = document.getElementById("teamReset");
+  const status = document.getElementById("teamStatus");
+  // Normaliza para buscar sem acento: "zetola" encontra "Zétola"
+  const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  const cards = Array.from(grid.querySelectorAll(".doc"));
+  const keys = ALL.map((d) => norm(d.name + " " + d.spec + " " + d.unit));
+  let unit = "";
+  let terms = [];
+
+  const apply = () => {
+    let shown = 0;
+    cards.forEach((card, i) => {
+      const ok = (!unit || ALL[i].unit === unit) && terms.every((t) => keys[i].indexOf(t) !== -1);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+    if (status) status.textContent = shown + (shown === 1 ? " profissional encontrado" : " profissionais encontrados");
+  };
+  const setUnit = (u) => {
+    unit = u || "";
+    if (filterBar) filterBar.querySelectorAll(".seg__btn").forEach((b) =>
+      b.setAttribute("aria-pressed", (b.getAttribute("data-unit") || "") === unit ? "true" : "false")
+    );
+    apply();
+  };
+
+  if (filterBar) {
+    filterBar.querySelectorAll(".seg__btn").forEach((b) => {
+      const u = b.getAttribute("data-unit");
+      const n = b.querySelector(".seg__n");
+      if (n) n.textContent = u ? ALL.filter((d) => d.unit === u).length : ALL.length;
+    });
+    filterBar.addEventListener("click", (e) => {
+      const b = e.target.closest(".seg__btn");
+      if (b) setUnit(b.getAttribute("data-unit"));
+    });
+  }
+  if (search) {
+    search.addEventListener("input", () => {
+      terms = norm(search.value).split(/\s+/).filter(Boolean);
+      apply();
+    });
+  }
+  if (reset) {
+    reset.addEventListener("click", () => {
+      if (search) search.value = "";
+      terms = [];
+      setUnit("");
+      if (search) search.focus();
+    });
+  }
 
   /* ---- Modal ---- */
   const modal = document.getElementById("docModal");

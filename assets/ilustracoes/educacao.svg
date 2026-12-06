@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <circle cx="240" cy="156" r="122" fill="#f3e8d2"/>
+  <!-- notebook -->
+  <rect x="118" y="62" width="244" height="152" rx="12" fill="#162d54"/>
+  <rect x="130" y="74" width="220" height="128" rx="5" fill="#eef3fa"/>
+  <path d="M94 214h292a4 4 0 0 1 3 6l-4 6a8 8 0 0 1-7 4H102a8 8 0 0 1-7-4l-4-6a4 4 0 0 1 3-6z" fill="#22406f"/>
+  <rect x="214" y="214" width="52" height="6" rx="3" fill="#0f2140"/>
+  <!-- grade da videochamada -->
+  <rect x="138" y="82" width="98" height="54" rx="4" fill="#dce6f3"/>
+  <rect x="244" y="82" width="98" height="54" rx="4" fill="#f6efe0"/>
+  <rect x="138" y="142" width="98" height="54" rx="4" fill="#f6efe0"/>
+  <rect x="244" y="142" width="98" height="54" rx="4" fill="#dce6f3"/>
+  <circle cx="187" cy="104" r="10" fill="#162d54"/><path d="M167 136a20 15 0 0 1 40 0z" fill="#162d54"/>
+  <circle cx="293" cy="104" r="10" fill="#c49a4a"/><path d="M273 136a20 15 0 0 1 40 0z" fill="#c49a4a"/>
+  <circle cx="187" cy="164" r="10" fill="#3d68a8"/><path d="M167 196a20 15 0 0 1 40 0z" fill="#3d68a8"/>
+  <circle cx="293" cy="164" r="10" fill="#22406f"/><path d="M273 196a20 15 0 0 1 40 0z" fill="#22406f"/>
+  <circle cx="226" cy="90" r="3" fill="#4fd08a"/>
+  <!-- balão com gota -->
+  <path d="M338 30h76a14 14 0 0 1 14 14v30a14 14 0 0 1-14 14h-46l-14 14v-14h-16a14 14 0 0 1-14-14V44a14 14 0 0 1 14-14z" fill="#fff"/>
+  <path d="M376 44s-12 13-12 21a12 12 0 0 0 24 0c0-8-12-21-12-21z" fill="#c49a4a"/>
+  <path d="M372 64a5 5 0 0 0 4 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- coração -->
+  <path d="M96 96c-6-8-20-4-18 6 2 8 18 18 18 18s16-10 18-18c2-10-12-14-18-6z" fill="#a8322d" fill-opacity=".85"/>
+  <!-- brilhos -->
+  <path d="M80 190l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#c49a4a"/>
+  <path d="M416 178l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#3d68a8" fill-opacity=".6"/>
+</svg>

@@ -14,7 +14,16 @@
     // ---------- Principais (ordem fixa via "featured") ----------
     { slug: "viviane-zetola", name: "Dra. Viviane de Hiroki Flumignan Zétola", spec: "Neurologia · Doppler Transcraniano", img: IMG + "viviane.jpg", initials: "VZ", unit: "Curitiba", featured: 1,
       instagram: "", email: "",
-      bio: "Graduada em Medicina pela UFPR; mestrado em Medicina Interna e doutorado em Neurologia pela USP; ex-fellow na Universidade Sackler de Tel-Aviv. Neurossonologista e Membro Titular da Academia Brasileira de Neurologia; professora associada de Neurologia na UFPR e atual coordenadora do Programa de Pós-Graduação em Medicina Interna e Ciências da Saúde." },
+      bio: "Graduada em Medicina pela UFPR; mestrado em Medicina Interna e doutorado em Neurologia pela USP; ex-fellow na Universidade Sackler de Tel-Aviv. Neurossonologista e Membro Titular da Academia Brasileira de Neurologia; professora associada de Neurologia na UFPR e atual coordenadora do Programa de Pós-Graduação em Medicina Interna e Ciências da Saúde.",
+      // Destaques / notícias exibidos na página do profissional (medico.html)
+      destaques: [
+        { tag: "Prêmio Profissional de Destaque · 2026",
+          titulo: "Reconhecimento que inspira!",
+          img: IMG + "viviane-premio-celebra-2026.webp",
+          alt: "Dra. Viviane Zétola recebendo o Prêmio Profissional de Destaque 2026 no evento CELEBRA, do CHC-UFPR/HU Brasil",
+          texto: "A neurologista e professora Dra. Viviane de Hiroki Flumignan Zétola, que também atua no Instituto Flumignano de Medicina, recebeu, no dia 25 de novembro, o Prêmio Profissional de Destaque no evento CELEBRA, do CHC-UFPR/HU Brasil:",
+          citacao: "Agradeço pelo reconhecimento e a todos que fazem parte da minha trajetória profissional. É uma satisfação ter meu trabalho valorizado por uma instituição tão importante." }
+      ] },
     { slug: "sergio-bucharles", name: "Dr. Sérgio Bucharles", spec: "Nefrologia", img: IMG + "sergio-bucharles.jpg", initials: "SB", unit: "Curitiba", featured: 2,
       instagram: "", email: "",
       bio: "Médico nefrologista, com atuação e produção científica em doença renal crônica, diálise e nas complicações cardiovasculares da doença renal." },

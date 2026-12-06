@@ -50,6 +50,35 @@
     window.scrollTo({ top: 0, behavior: "smooth" })
   );
 
+  /* ---- Núcleos: áreas de cuidado em painéis com foto ----
+     Uma área fica aberta por vez. No computador abre ao passar o mouse;
+     no celular e pelo teclado, ao tocar/clicar no título. */
+  document.querySelectorAll("[data-areas]").forEach((wrap) => {
+    const items = [...wrap.querySelectorAll(".area")];
+    const wide = window.matchMedia("(hover: hover) and (min-width: 821px)");
+    const open = (area, fromTap) => {
+      if (area.classList.contains("is-active")) return;
+      items.forEach((el) => {
+        const on = el === area;
+        el.classList.toggle("is-active", on);
+        const b = el.querySelector(".area__hit");
+        if (b) b.setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      // No celular as áreas ficam empilhadas: mantém a área aberta à vista
+      if (fromTap && !wide.matches) {
+        setTimeout(() => {
+          const r = area.getBoundingClientRect();
+          if (r.top < 80) window.scrollBy({ top: r.top - 90, behavior: "smooth" });
+        }, 60);
+      }
+    };
+    items.forEach((el) => {
+      const b = el.querySelector(".area__hit");
+      if (b) b.addEventListener("click", () => open(el, true));
+      el.addEventListener("mouseenter", () => { if (wide.matches) open(el); });
+    });
+  });
+
   /* ---- Reveal on scroll ---- */
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {

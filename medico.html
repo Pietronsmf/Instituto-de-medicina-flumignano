@@ -8,10 +8,12 @@
 <link rel="icon" type="image/png" href="assets/brasao-web.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0a1630">
 </head>
 <body class="subpage">
+<a class="skip-link" href="#principal">Pular para o conteúdo</a>
 
 <!-- HEADER -->
 <header class="site-header" id="header">
@@ -52,10 +54,10 @@
   </div>
 </section>
 
-<main class="subpage-main">
+<main class="subpage-main" id="principal" tabindex="-1">
   <div class="container">
     <div class="section-block" id="profBody"></div>
-    <p style="margin-top:8px"><a class="study-link" href="index.html#equipe"><svg viewBox="0 0 24 24" width="16" height="16"><use href="assets/icons.svg#i-back"/></svg> Voltar ao corpo clínico</a></p>
+    <p class="back-link"><a class="study-link" href="index.html#equipe"><svg viewBox="0 0 24 24" width="16" height="16"><use href="assets/icons.svg#i-back"/></svg> Voltar ao corpo clínico</a></p>
   </div>
 </main>
 
@@ -167,11 +169,27 @@
       '<div class="prof__contacts">' + contacts + "</div>" +
     "</div>";
 
+  // Destaques / notícias (opcional, campo "destaques" em medicos-data.js)
+  var destaques = (d.destaques || []).map(function (n) {
+    return (
+      '<article class="prof-news">' +
+        (n.img ? '<figure class="prof-news__media"><img src="' + n.img + '" alt="' + (n.alt || n.titulo || "") + '" loading="lazy"></figure>' : "") +
+        '<div class="prof-news__body">' +
+          (n.tag ? '<span class="prof-news__tag"><svg><use href="assets/icons.svg#i-award"/></svg> ' + n.tag + "</span>" : "") +
+          (n.titulo ? "<h3>" + n.titulo + "</h3>" : "") +
+          (n.texto ? "<p>" + n.texto + "</p>" : "") +
+          (n.citacao ? "<blockquote>“" + n.citacao + "”</blockquote>" : "") +
+        "</div>" +
+      "</article>"
+    );
+  }).join("");
+
   body.innerHTML =
     '<span class="eyebrow">Corpo Clínico</span>' +
     '<h2 class="block-title">Sobre o profissional</h2>' +
     "<p class=\"block-lead\">" + d.bio + "</p>" +
-    '<div class="callout" style="margin-top:26px"><div class="callout__txt"><h2>Agende uma consulta</h2>' +
+    (destaques ? '<h2 class="block-title prof-news__heading">Destaques</h2>' + destaques : "") +
+    '<div class="callout prof-cta"><div class="callout__txt"><h2>Agende uma consulta</h2>' +
     "<p>Atendimento por teleconsulta e presencial na unidade de " + d.unit + ".</p></div>" +
     '<a class="btn btn-gold" href="' + wa + '" target="_blank" rel="noopener"><svg><use href="assets/icons.svg#i-wa"/></svg> Falar no WhatsApp</a></div>';
 })();

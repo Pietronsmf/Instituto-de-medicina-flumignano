@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "site",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-File", "C:/Users/pietr/flumignan/Instituto-de-medicina-flumignano/serve.ps1"
+      ],
+      "port": 4173
+    }
+  ]
+}

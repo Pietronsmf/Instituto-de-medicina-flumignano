@@ -8,8 +8,9 @@
 <link rel="icon" type="image/png" href="assets/brasao-web.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0a1630">
 </head>
 <body>
 
@@ -64,8 +65,11 @@
     <symbol id="i-scalpel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 14 6c1.5-1.5 4-2.5 6-2.5-.2 2.4-1 4.6-2.5 6L8 19l-5 1Z"/><path d="M3 17l3 3"/></symbol>
     <symbol id="i-vein" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2v5a3 3 0 0 0 3 3 3 3 0 0 1 3 3v2a3 3 0 0 0 3 3v1"/><path d="M7 2H4M7 2h3M17 22h3M14 11l3-2"/></symbol>
     <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
   </defs>
 </svg>
+
+<a class="skip-link" href="#principal">Pular para o conteúdo</a>
 
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="header">
@@ -98,6 +102,7 @@
 </header>
 <div class="nav-backdrop" id="navBackdrop"></div>
 
+<main id="principal" tabindex="-1">
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <video class="hero__video" autoplay muted loop playsinline preload="auto" disablepictureinpicture>
@@ -126,17 +131,6 @@
           <span><b>Fundado em 1998</b> · Pioneiros na internet desde 2000</span>
         </div>
       </div>
-
-      <aside class="hero__card">
-        <h3>Atendimento humanizado</h3>
-        <p>Equipes multidisciplinares e núcleos de especialidades em duas cidades.</p>
-        <div class="mini-stats">
-          <div><b data-count="14" data-suffix="+">14+</b><span>Núcleos de especialidade</span></div>
-          <div><b data-count="2">2</b><span>Unidades de atendimento</span></div>
-          <div><b data-count="25" data-suffix="+">25+</b><span>Anos de história</span></div>
-          <div><b>100%</b><span>Ética e acolhimento</span></div>
-        </div>
-      </aside>
     </div>
   </div>
 
@@ -152,46 +146,67 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">Corpo Clínico</span>
-      <h2 class="section-title">Profissionais que vivem a medicina como missão</h2>
+      <h2 class="section-title">Profissionais que vivem a medicina como <em>missão</em></h2>
       <p class="section-lead">Uma equipe multidisciplinar no Rio de Janeiro e em Curitiba, unida por uma visão científica e humana que alia conhecimento, ética e acolhimento.</p>
+    </div>
+
+    <div class="team-tools reveal">
+      <div class="seg" id="teamFilter" role="group" aria-label="Filtrar profissionais por unidade">
+        <button type="button" class="seg__btn" data-unit="" aria-pressed="true"><span>Todos</span><span class="seg__n"></span></button>
+        <button type="button" class="seg__btn" data-unit="Rio de Janeiro" aria-pressed="false"><span>Rio de Janeiro</span><span class="seg__n"></span></button>
+        <button type="button" class="seg__btn" data-unit="Curitiba" aria-pressed="false"><span>Curitiba</span><span class="seg__n"></span></button>
+      </div>
+      <label class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="teamSearch" placeholder="Buscar por nome ou especialidade" autocomplete="off" aria-label="Buscar profissional por nome ou especialidade">
+      </label>
     </div>
 
     <div class="team-grid" id="teamAll"></div>
 
-    <p class="team-hint reveal">Clique em um profissional para ver a foto ampliada e o currículo completo.</p>
+    <div class="team-empty" id="teamEmpty" hidden>
+      <b>Nenhum profissional encontrado</b>
+      <p>Tente outro nome ou especialidade, ou veja a equipe das duas unidades.</p>
+      <button type="button" class="btn btn-outline" id="teamReset">Limpar filtros</button>
+    </div>
+    <p class="sr-only" id="teamStatus" aria-live="polite"></p>
+
+    <p class="team-hint reveal">Toque ou clique em um profissional para ver o perfil completo.</p>
   </div>
 </section>
 
 <!-- ================= QUEM SOMOS ================= -->
 <section class="section" id="sobre">
-  <div class="container about__grid">
-    <div class="about__visual reveal">
-      <div class="about__crest-wrap">
-        <img src="assets/brasao-web.png" alt="Brasão do Instituto Flumignano">
-        <div class="about__motto">“Verum gaudium res severa est”
-          <small>"A verdadeira alegria é coisa séria"</small>
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__visual reveal">
+        <div class="about__crest-wrap">
+          <img src="assets/brasao-web.png" alt="Brasão do Instituto Flumignano">
+          <div class="about__motto">“Verum gaudium res severa est”
+            <small>"A verdadeira alegria é coisa séria"</small>
+          </div>
         </div>
+      </div>
+      <div class="about__text reveal d1">
+        <span class="eyebrow">Quem Somos</span>
+        <h2 class="section-title">Onde a ciência e o humanismo <em>caminham juntos</em></h2>
+        <p>O Instituto Flumignano de Medicina foi criado em <strong>1998</strong>, por <strong>Izidoro Flumignan</strong> e <strong>Eiko Hiroki Flumignan</strong> para estabelecer seus três filhos médicos numa instituição inspirada com sólidos princípios éticos e responsabilidade social.</p>
       </div>
     </div>
-    <div class="about__text reveal d1">
-      <span class="eyebrow">Quem Somos</span>
-      <h2 class="section-title">Onde a ciência e o humanismo caminham juntos</h2>
-      <p>O Instituto Flumignano de Medicina foi criado em <strong>1998</strong>, por <strong>Izidoro Flumignan</strong> e <strong>Eiko Hiroki Flumignan</strong> para estabelecer seus três filhos médicos numa instituição inspirada com sólidos princípios éticos e responsabilidade social.</p>
 
-      <div class="mvv">
-        <div class="mvv__item">
-          <div class="mvv__icon"><svg><use href="#i-mission"/></svg></div>
-          <div><h4>Missão</h4><p>Exercer com alegria a missão que nasce do encontro entre ciência e a  humanidade, iluminando cada vida com conhecimento, cuidado e propósito.</p></div>
-        </div>
-        <div class="mvv__item">
-          <div class="mvv__icon"><svg><use href="#i-vision"/></svg></div>
-          <div><h4>Visão</h4><p>Praticar condutas transparentes tendo como princípio o humanismo, a ética e a bondade.</p></div>
-        </div>
-        <div class="mvv__item">
-          <div class="mvv__icon"><svg><use href="#i-values"/></svg></div>
-          <div><h4>Valores</h4><p>Cultivar em todas nossas condutas a  ética e a empatia  mantendo a humildade da atitude do aprendiz diante das infinitas possibilidades que a coexistência humana nos revela.</p></div>
-        </div>
-      </div>
+    <div class="mvv">
+      <article class="mvv__item mvv__item--feature reveal">
+        <h4>Missão</h4>
+        <p>Exercer com alegria a missão que nasce do encontro entre ciência e a humanidade, iluminando cada vida com conhecimento, cuidado e propósito.</p>
+      </article>
+      <article class="mvv__item reveal d1">
+        <h4>Visão</h4>
+        <p>Praticar condutas transparentes tendo como princípio o humanismo, a ética e a bondade.</p>
+      </article>
+      <article class="mvv__item reveal d2">
+        <h4>Valores</h4>
+        <p>Cultivar em todas nossas condutas a ética e a empatia, mantendo a humildade da atitude do aprendiz diante das infinitas possibilidades que a coexistência humana nos revela.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -201,54 +216,87 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">Núcleos de Especialidade</span>
-      <h2 class="section-title">Cuidado completo para a sua saúde</h2>
-      <p class="section-lead">Equipes multidisciplinares reunidas em núcleos de atendimento organizados por unidade dedicados a cada etapa da sua jornada de cuidado.</p>
+      <h2 class="section-title">Cuidado completo para a sua <em>saúde</em></h2>
+      <p class="section-lead">Equipes multidisciplinares no Rio de Janeiro e em Curitiba, organizadas em cinco áreas de cuidado.</p>
     </div>
 
-    <!-- RIO DE JANEIRO -->
-    <div class="team-block reveal">
-      <div class="team-block__head">
-        <div class="team-block__flag"><svg><use href="#i-pin"/></svg></div>
-        <div><h3>Rio de Janeiro</h3><p>Galeria Menescal · Copacabana</p></div>
-        <span class="team-block__count">10 núcleos</span>
-      </div>
-      <div class="cards-grid">
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-stetho"/></svg></div><h3>Clínica Médica</h3><p>Clínicos gerais especialistas em medicina de adultos.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-hormone"/></svg></div><h3>Endocrinologia</h3><p>Alterações e desequilíbrios hormonais e metabólicos.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-heart"/></svg></div><h3>Cardiologia</h3><p>Doenças relacionadas ao sistema cardiovascular.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-values"/></svg></div><h3>Transtornos Alimentares e Medicina Preventiva</h3><p>Prevenção e cuidado dos transtornos alimentares.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-scalpel"/></svg></div><h3>Cirurgia Plástica</h3><p>Procedimentos reparadores e estéticos.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-psy"/></svg></div><h3>Psicologia</h3><p>Comportamento e funções mentais.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-brain"/></svg></div><h3>Neuropsicologia</h3><p>Avaliação cognitiva e terapia cognitivo-comportamental.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-vein"/></svg></div><h3>Angiologia e Cirurgia Vascular</h3><p>Doenças dos vasos e da circulação.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-sport"/></svg></div><h3>Fisioterapia</h3><p>Reabilitação e recuperação do movimento.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-nutri"/></svg></div><h3>Nutrição</h3><p>Reeducação alimentar e nutrição clínica.</p></article>
-      </div>
-    </div>
-
-    <!-- CURITIBA -->
-    <div class="team-block reveal">
-      <div class="team-block__head">
-        <div class="team-block__flag"><svg><use href="#i-pin"/></svg></div>
-        <div><h3>Curitiba</h3><p>Alto da Rua XV</p></div>
-        <span class="team-block__count">13 núcleos</span>
-      </div>
-      <div class="cards-grid">
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-heart"/></svg></div><h3>Cardiologia</h3><p>Doenças relacionadas ao sistema cardiovascular.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-hormone"/></svg></div><h3>Endocrinologia</h3><p>Alterações e desequilíbrios hormonais e metabólicos.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-venus"/></svg></div><h3>Ginecologia</h3><p>Aparelho reprodutor feminino e mamas.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-sport"/></svg></div><h3>Medicina Esportiva</h3><p>Orientação das práticas esportivas e do movimento.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-brain"/></svg></div><h3>Neurologia</h3><p>Estudo do cérebro e de suas funções.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-psy"/></svg></div><h3>Psicologia</h3><p>Comportamento e funções mentais.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-psychiatry"/></svg></div><h3>Psiquiatria</h3><p>Diagnóstico e tratamento da saúde mental.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-nutri"/></svg></div><h3>Nutrição</h3><p>Alimentação saudável e nutrição clínica.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-geri"/></svg></div><h3>Geriatria</h3><p>Cuidado integral e cuidados paliativos ao idoso.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-trans"/></svg></div><h3>Núcleo de Saúde Trans</h3><p>Endocrinologia, nutrição e psicologia personalizadas.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-work"/></svg></div><h3>Medicina Ocupacional</h3><p>Relação entre o ambiente de trabalho e a saúde.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-family"/></svg></div><h3>Médico de Família e Comunidade</h3><p>Acompanhamento contínuo de toda a família.</p></article>
-        <article class="spec-card"><div class="spec-card__icon"><svg><use href="#i-waves"/></svg></div><h3>Doppler Transcraniano</h3><p>Avaliação dos vasos cerebrais.</p></article>
-      </div>
-    </div>
+    <p class="areas-hint reveal">Passe o mouse ou toque em uma área para ver os núcleos e em qual unidade cada um é oferecido.</p>
+    <ul class="areas reveal" data-areas>
+      <li class="area is-active">
+        <img class="area__img" src="https://images.unsplash.com/photo-1758691462321-9b6c98c40f7e?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1758691462321-9b6c98c40f7e?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1758691462321-9b6c98c40f7e?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 620px" alt="Médica conversando com um paciente idoso em um ambiente acolhedor" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="true" aria-controls="area-integral">Cuidado integral</button></h3>
+          <div class="area__more" id="area-integral"><div>
+            <p>Acompanhamento próximo e contínuo, em todas as fases da vida.</p>
+            <ul class="area__list">
+              <li><span>Clínica Médica</span><span class="area__u"><span class="u u--rj">Rio</span></span></li>
+              <li><span>Geriatria</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Ginecologia</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Médico de Família e Comunidade</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Núcleo de Saúde Trans</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+            </ul>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1460672985063-6764ac8b9c74?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 620px" alt="Modelo anatômico de um coração humano" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="area-coracao">Coração e circulação</button></h3>
+          <div class="area__more" id="area-coracao"><div>
+            <p>Prevenção, diagnóstico e tratamento do coração e dos vasos sanguíneos.</p>
+            <ul class="area__list">
+              <li><span>Angiologia e Cirurgia Vascular</span><span class="area__u"><span class="u u--rj">Rio</span></span></li>
+              <li><span>Cardiologia</span><span class="area__u"><span class="u u--rj">Rio</span><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Doppler Transcraniano</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+            </ul>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 620px" alt="Duas mulheres conversando frente a frente em uma sala iluminada" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="area-mente">Mente e sistema nervoso</button></h3>
+          <div class="area__more" id="area-mente"><div>
+            <p>Saúde emocional, comportamento e funcionamento do cérebro.</p>
+            <ul class="area__list">
+              <li><span>Neurologia</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Neuropsicologia</span><span class="area__u"><span class="u u--rj">Rio</span></span></li>
+              <li><span>Psicologia</span><span class="area__u"><span class="u u--rj">Rio</span><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Psiquiatria</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Transtornos Alimentares</span><span class="area__u"><span class="u u--rj">Rio</span></span></li>
+            </ul>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 620px" alt="Prato colorido com folhas, legumes, ovos e abacate" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="area-nutricao">Nutrição, metabolismo e estética</button></h3>
+          <div class="area__more" id="area-nutricao"><div>
+            <p>Equilíbrio hormonal, alimentação saudável e procedimentos reparadores e estéticos.</p>
+            <ul class="area__list">
+              <li><span>Cirurgia Plástica</span><span class="area__u"><span class="u u--rj">Rio</span></span></li>
+              <li><span>Endocrinologia</span><span class="area__u"><span class="u u--rj">Rio</span><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Nutrição</span><span class="area__u"><span class="u u--rj">Rio</span><span class="u u--cwb">Curitiba</span></span></li>
+            </ul>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1706353399656-210cca727a33?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1706353399656-210cca727a33?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1706353399656-210cca727a33?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 620px" alt="Fisioterapeuta alongando o braço de uma paciente na maca" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="area-movimento">Movimento e reabilitação</button></h3>
+          <div class="area__more" id="area-movimento"><div>
+            <p>Recuperação do movimento, desempenho esportivo e saúde no trabalho.</p>
+            <ul class="area__list">
+              <li><span>Fisioterapia</span><span class="area__u"><span class="u u--rj">Rio</span></span></li>
+              <li><span>Medicina Esportiva</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+              <li><span>Medicina Ocupacional</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></li>
+            </ul>
+          </div></div>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -257,49 +305,69 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">Exames e Procedimentos</span>
-      <h2 class="section-title">Diagnóstico com precisão e tecnologia</h2>
+      <h2 class="section-title">Diagnóstico com <em>precisão</em> e tecnologia</h2>
       <p class="section-lead">Exames especializados realizados pela nossa equipe, com avaliação complementar e acompanhamento médico.</p>
     </div>
-    <!-- RIO DE JANEIRO -->
-    <div class="team-block reveal">
-      <div class="team-block__head">
-        <div class="team-block__flag"><svg><use href="#i-pin"/></svg></div>
-        <div><h3>Rio de Janeiro</h3><p>Galeria Menescal · Copacabana</p></div>
-        <span class="team-block__count">1 exame</span>
-      </div>
-      <div class="exam-grid">
-        <div class="exam"><div class="exam__icon"><svg><use href="#i-ecg"/></svg></div><h4>Eletrocardiograma</h4><p>Avaliação da atividade elétrica do coração.</p></div>
-      </div>
-    </div>
 
-    <!-- CURITIBA -->
-    <div class="team-block reveal">
-      <div class="team-block__head">
-        <div class="team-block__flag"><svg><use href="#i-pin"/></svg></div>
-        <div><h3>Curitiba</h3><p>Alto da Rua XV</p></div>
-        <span class="team-block__count">4 exames</span>
-      </div>
-      <div class="exam-grid">
-        <div class="exam"><div class="exam__icon"><svg><use href="#i-eye"/></svg></div><h4>Colposcopia</h4><p>Exame detalhado do colo do útero e da vagina.</p></div>
-        <div class="exam"><div class="exam__icon"><svg><use href="#i-waves"/></svg></div><h4>Doppler Transcraniano</h4><p>Avaliação dos vasos cerebrais e pesquisa de embolia.</p></div>
-        <div class="exam"><div class="exam__icon"><svg><use href="#i-ecg"/></svg></div><h4>Eletrocardiograma</h4><p>Avaliação da atividade elétrica do coração.</p></div>
-        <div class="exam"><div class="exam__icon"><svg><use href="#i-tube"/></svg></div><h4>Exame de Líquor</h4><p>Avaliação complementar diagnóstica de diversas doenças.</p></div>
-      </div>
-    </div>
+    <p class="areas-hint reveal">Passe o mouse ou toque em um exame para saber mais.</p>
+    <ul class="areas areas--exams reveal" data-areas>
+      <li class="area is-active">
+        <img class="area__img" src="https://images.unsplash.com/photo-1724395261682-c8b152dc5b9b?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1724395261682-c8b152dc5b9b?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1724395261682-c8b152dc5b9b?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 560px" alt="Traçado de eletrocardiograma impresso em papel milimetrado" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="true" aria-controls="exame-ecg">Eletrocardiograma</button></h3>
+          <div class="area__more" id="exame-ecg"><div>
+            <p>Avaliação da atividade elétrica do coração.</p>
+            <div class="area__where"><span>Onde é feito</span><span class="area__u"><span class="u u--rj">Rio</span><span class="u u--cwb">Curitiba</span></span></div>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1691934338603-af553029aaa3?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1691934338603-af553029aaa3?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1691934338603-af553029aaa3?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 560px" alt="Médica mostrando um modelo anatômico do sistema reprodutor feminino" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="exame-colposcopia">Colposcopia</button></h3>
+          <div class="area__more" id="exame-colposcopia"><div>
+            <p>Exame detalhado do colo do útero e da vagina.</p>
+            <div class="area__where"><span>Onde é feito</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></div>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1758691463110-697a814b2033?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1758691463110-697a814b2033?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1758691463110-697a814b2033?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 560px" alt="Dois médicos analisando imagens de exames do cérebro" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="exame-doppler">Doppler Transcraniano</button></h3>
+          <div class="area__more" id="exame-doppler"><div>
+            <p>Avaliação dos vasos cerebrais e pesquisa de embolia.</p>
+            <div class="area__where"><span>Onde é feito</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></div>
+          </div></div>
+        </div>
+      </li>
+      <li class="area">
+        <img class="area__img" src="https://images.unsplash.com/photo-1599556147783-7edf67c327e0?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" srcset="https://images.unsplash.com/photo-1599556147783-7edf67c327e0?auto=format&amp;fit=crop&amp;w=700&amp;q=70 700w, https://images.unsplash.com/photo-1599556147783-7edf67c327e0?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w" sizes="(max-width: 820px) 100vw, 560px" alt="Tubos de coleta para análise laboratorial" loading="lazy" decoding="async">
+        <div class="area__body">
+          <h3 class="area__title"><button type="button" class="area__hit" aria-expanded="false" aria-controls="exame-liquor">Exame de Líquor</button></h3>
+          <div class="area__more" id="exame-liquor"><div>
+            <p>Avaliação complementar diagnóstica de diversas doenças.</p>
+            <div class="area__where"><span>Onde é feito</span><span class="area__u"><span class="u u--cwb">Curitiba</span></span></div>
+          </div></div>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <!-- ================= FAIXA TELEMEDICINA ================= -->
-<section class="tele">
+<section class="tele" aria-label="Teleconsultas e atendimento presencial">
   <div class="container">
-    <div class="reveal">
-      <span class="eyebrow light">Teleconsultas e Presenciais</span>
-      <h2>Cuidado de qualidade, perto ou à distância</h2>
-      <p>Atendemos por videoconferência e presencialmente nas unidades do Rio de Janeiro e de Curitiba. Agende sua consulta de forma rápida e segura pelo WhatsApp.</p>
-    </div>
-    <div class="tele__actions reveal d1">
-      <a href="https://wa.me/5521987561627" class="btn btn-gold" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Agendar consulta</a>
-      <a href="#contato" class="btn btn-ghost">Ver unidades</a>
+    <div class="tele__panel reveal">
+      <div>
+        <span class="eyebrow light">Teleconsultas e Presenciais</span>
+        <h2>Cuidado de qualidade, <em>perto ou à distância</em></h2>
+        <p>Atendemos por videoconferência e presencialmente nas unidades do Rio de Janeiro e de Curitiba. Agende sua consulta de forma rápida e segura pelo WhatsApp.</p>
+      </div>
+      <div class="tele__actions">
+        <a href="https://wa.me/5521987561627" class="btn btn-gold" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Agendar consulta</a>
+        <a href="#contato" class="btn btn-ghost">Ver unidades</a>
+      </div>
     </div>
   </div>
 </section>
@@ -309,12 +377,12 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">Conhecimento Aberto</span>
-      <h2 class="section-title">Educação, pesquisa e saúde para todos</h2>
+      <h2 class="section-title">Educação, pesquisa e saúde <em>para todos</em></h2>
       <p class="section-lead">Compartilhamos conhecimento médico de forma acessível uma tradição do instituto, pioneiro na internet desde o ano 2000.</p>
     </div>
     <div class="feature-grid">
       <a class="feature f1 reveal" href="biblioteca.html">
-        <div class="feature__icon"><svg><use href="#i-book"/></svg></div>
+        <div class="feature__media"><img class="feature__photo" src="https://images.unsplash.com/photo-1535905557558-afc4877a26fc?auto=format&amp;fit=crop&amp;w=1100&amp;q=70" srcset="https://images.unsplash.com/photo-1535905557558-afc4877a26fc?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1535905557558-afc4877a26fc?auto=format&amp;fit=crop&amp;w=1100&amp;q=70 1100w" sizes="(max-width: 560px) 100vw, 480px" alt="" loading="lazy" decoding="async"></div>
         <div class="feature__body">
           <h3>Biblioteca Online</h3>
           <p>Acervo acadêmico aberto (CC-BY-SA), ativo desde o ano 2000, com artigos e estudos.</p>
@@ -322,7 +390,7 @@
         </div>
       </a>
       <a class="feature f2 reveal d1" href="pesquisas.html">
-        <div class="feature__icon"><svg><use href="#i-flask"/></svg></div>
+        <div class="feature__media"><img class="feature__photo" src="https://images.unsplash.com/photo-1562789233-495f52b583dd?auto=format&amp;fit=crop&amp;w=1100&amp;q=70" srcset="https://images.unsplash.com/photo-1562789233-495f52b583dd?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1562789233-495f52b583dd?auto=format&amp;fit=crop&amp;w=1100&amp;q=70 1100w" sizes="(max-width: 560px) 100vw, 380px" alt="" loading="lazy" decoding="async"></div>
         <div class="feature__body">
           <h3>Pesquisas e Estudos</h3>
           <p>Núcleo de Pesquisas Médicas estudos clínicos com rigor metodológico e ético.</p>
@@ -330,7 +398,7 @@
         </div>
       </a>
       <a class="feature f3 reveal d2" href="educacao-saude.html">
-        <div class="feature__icon"><svg><use href="#i-grad"/></svg></div>
+        <div class="feature__media"><img class="feature__photo" src="https://images.unsplash.com/photo-1683727186226-910f31a9da45?auto=format&amp;fit=crop&amp;w=1100&amp;q=70" srcset="https://images.unsplash.com/photo-1683727186226-910f31a9da45?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1683727186226-910f31a9da45?auto=format&amp;fit=crop&amp;w=1100&amp;q=70 1100w" sizes="(max-width: 560px) 100vw, 380px" alt="" loading="lazy" decoding="async"></div>
         <div class="feature__body">
           <h3>Educação em Saúde</h3>
           <p>Cursos e orientação para pacientes, como o curso online para pessoas com diabetes.</p>
@@ -338,10 +406,10 @@
         </div>
       </a>
       <a class="feature f4 reveal d3" href="https://izeta.com.br/" target="_blank" rel="noopener">
-        <div class="feature__icon"><svg><use href="#i-cap"/></svg></div>
+        <div class="feature__media feature__media--brand"><img class="feature__photo" src="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&amp;fit=crop&amp;w=1100&amp;q=70" srcset="https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&amp;fit=crop&amp;w=600&amp;q=70 600w, https://images.unsplash.com/photo-1758691736548-073bc97cdff4?auto=format&amp;fit=crop&amp;w=1100&amp;q=70 1100w" sizes="(max-width: 560px) 100vw, 380px" alt="" loading="lazy" decoding="async"><span class="feature__logo"><img src="assets/parceiros/izeta-logo.svg" alt="iZETA Educação" width="122" height="48"></span></div>
         <div class="feature__body">
           <h3>Instituto iZETA</h3>
-          <p>Instituto de educação parceiro formação e capacitação em saúde e ciências.</p>
+          <p>Instituto de educação parceiro, com formações em saúde corporativa e ocupacional.</p>
           <span class="more">Visitar o iZETA <svg><use href="#i-arrow"/></svg></span>
         </div>
       </a>
@@ -354,7 +422,7 @@
   <div class="container">
     <div class="section-head center reveal">
       <span class="eyebrow center">Contato e Unidades</span>
-      <h2 class="section-title">Estamos à sua disposição</h2>
+      <h2 class="section-title">Estamos à sua <em>disposição</em></h2>
       <p class="section-lead">Atendimento por teleconsulta e presencial. Fale conosco pelo WhatsApp ou visite uma de nossas sedes.</p>
     </div>
 
@@ -375,6 +443,12 @@
           <a href="https://wa.me/5521987561627" class="btn btn-primary" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Agendar</a>
           <a href="https://www.facebook.com/pages/Instituto-Flumignano-de-Medicina/126873914071479" class="btn btn-outline" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg> Facebook</a>
         </div>
+        <div class="unit__map">
+          <iframe
+            title="Mapa Instituto Flumignano Rio de Janeiro"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Av.%20Nossa%20Senhora%20de%20Copacabana%20664%20Rio%20de%20Janeiro&output=embed"></iframe>
+        </div>
       </article>
 
       <!-- CURITIBA -->
@@ -393,27 +467,17 @@
           <a href="https://api.whatsapp.com/send?phone=5541996182974&amp;text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20consulta." class="btn btn-primary" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Agendar</a>
           <a href="tel:+554132647500" class="btn btn-outline"><svg><use href="#i-phone"/></svg> Ligar</a>
         </div>
+        <div class="unit__map">
+          <iframe
+            title="Mapa Instituto Flumignano Curitiba"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Rua%20At%C3%ADlio%20B%C3%B3rio%20711%20Curitiba%20PR&output=embed"></iframe>
+        </div>
       </article>
-    </div>
-
-    <div class="maps-grid reveal">
-      <div class="map-card">
-        <div class="map-card__label"><svg><use href="#i-pin"/></svg> Rio de Janeiro Copacabana</div>
-        <iframe
-          title="Mapa Instituto Flumignano Rio de Janeiro"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Av.%20Nossa%20Senhora%20de%20Copacabana%20664%20Rio%20de%20Janeiro&output=embed"></iframe>
-      </div>
-      <div class="map-card">
-        <div class="map-card__label"><svg><use href="#i-pin"/></svg> Curitiba Alto da Rua XV</div>
-        <iframe
-          title="Mapa Instituto Flumignano Curitiba"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=Rua%20At%C3%ADlio%20B%C3%B3rio%20711%20Curitiba%20PR&output=embed"></iframe>
-      </div>
     </div>
   </div>
 </section>
+</main>
 
 <!-- ================= FOOTER ================= -->
 <footer class="footer">

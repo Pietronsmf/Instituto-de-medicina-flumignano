@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <circle cx="246" cy="160" r="118" fill="#dce6f3"/>
+  <circle cx="246" cy="160" r="80" fill="#eef3fa"/>
+  <!-- molécula -->
+  <path d="M104 96l42-30M104 96l34 30M146 66l40 6" stroke="#162d54" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="104" cy="96" r="13" fill="#162d54"/>
+  <circle cx="146" cy="66" r="10" fill="#c49a4a"/>
+  <circle cx="138" cy="126" r="9" fill="#3d68a8"/>
+  <circle cx="186" cy="72" r="7" fill="#e3c68c"/>
+  <!-- erlenmeyer -->
+  <path d="M175 178 150 240h128l-25-62z" fill="#c49a4a"/>
+  <path d="M168 196h92" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="198" cy="218" r="6" fill="#fff" fill-opacity=".75"/>
+  <circle cx="226" cy="202" r="4" fill="#fff" fill-opacity=".75"/>
+  <circle cx="244" cy="224" r="5" fill="#fff" fill-opacity=".75"/>
+  <circle cx="214" cy="160" r="4" fill="#c49a4a" fill-opacity=".6"/>
+  <circle cx="222" cy="140" r="3" fill="#c49a4a" fill-opacity=".45"/>
+  <path d="M196 74v48l-46 118h128l-46-118V74" stroke="#162d54" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="188" y="62" width="52" height="14" rx="7" fill="#162d54"/>
+  <!-- tubos de ensaio -->
+  <path d="M316 176v26a9 9 0 0 0 18 0v-26z" fill="#3d68a8"/>
+  <path d="M348 156v46a9 9 0 0 0 18 0v-46z" fill="#c49a4a"/>
+  <path d="M380 186v16a9 9 0 0 0 18 0v-16z" fill="#e3c68c"/>
+  <path d="M316 118v84a9 9 0 0 0 18 0v-84M348 118v84a9 9 0 0 0 18 0v-84M380 118v84a9 9 0 0 0 18 0v-84" stroke="#162d54" stroke-width="4"/>
+  <rect x="300" y="146" width="114" height="9" rx="4.5" fill="#22406f"/>
+  <rect x="296" y="208" width="122" height="12" rx="5" fill="#162d54"/>
+  <path d="M304 155v53M410 155v53" stroke="#22406f" stroke-width="5" stroke-linecap="round"/>
+  <!-- brilhos -->
+  <path d="M410 70l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#c49a4a"/>
+  <path d="M88 200l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#3d68a8" fill-opacity=".6"/>
+</svg>

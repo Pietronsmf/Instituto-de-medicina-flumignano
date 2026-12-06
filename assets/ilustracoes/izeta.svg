@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <circle cx="240" cy="160" r="122" fill="#dce6f3"/>
+  <!-- livros empilhados -->
+  <rect x="140" y="212" width="204" height="34" rx="6" fill="#162d54"/>
+  <rect x="152" y="219" width="180" height="20" rx="3" fill="#f6efe0"/>
+  <path d="M160 225h160M160 233h160" stroke="#d5ccbb" stroke-width="1.5"/>
+  <rect x="158" y="178" width="172" height="34" rx="6" fill="#c49a4a"/>
+  <rect x="170" y="185" width="148" height="20" rx="3" fill="#fff8ea"/>
+  <path d="M178 191h132M178 199h132" stroke="#e5d6b4" stroke-width="1.5"/>
+  <rect x="150" y="144" width="184" height="34" rx="6" fill="#3d68a8"/>
+  <rect x="162" y="151" width="160" height="20" rx="3" fill="#f4f7fb"/>
+  <path d="M170 157h144M170 165h144" stroke="#d3dbe6" stroke-width="1.5"/>
+  <!-- capelo -->
+  <path d="M196 120v18c0 10 20 16 46 16s46-6 46-16v-18l-46 14z" fill="#22406f"/>
+  <path d="M242 84 324 112 242 140 160 112z" fill="#0f2140"/>
+  <path d="M242 112l58 10v28" stroke="#c49a4a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M294 150h12l-2 14h-8z" fill="#c49a4a"/>
+  <circle cx="242" cy="112" r="5" fill="#c49a4a"/>
+  <!-- diploma -->
+  <rect x="352" y="196" width="92" height="28" rx="14" fill="#fff8ea" stroke="#c49a4a" stroke-width="2.5"/>
+  <circle cx="366" cy="210" r="7" fill="#f3e8d2" stroke="#c49a4a" stroke-width="2"/>
+  <path d="M396 222l-6 22 10-6 10 6-6-22" fill="#a8322d" fill-opacity=".85"/>
+  <circle cx="400" cy="220" r="10" fill="#c49a4a"/>
+  <!-- brilhos -->
+  <path d="M110 92l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#c49a4a"/>
+  <path d="M392 88l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#3d68a8" fill-opacity=".6"/>
+  <path d="M96 222l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#c49a4a" fill-opacity=".7"/>
+</svg>
